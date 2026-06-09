@@ -579,9 +579,305 @@ Add Certificate
 
 <script>
 
-/* JAVASCRIPT PART 3 WILL GO HERE */
+/* Typing Animation */
+
+const roles = [
+"Frontend Developer",
+"Responsive Web Designer",
+"JavaScript Developer"
+];
+
+let roleIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect(){
+
+const typing =
+document.getElementById("typing");
+
+if(!typing) return;
+
+const current =
+roles[roleIndex];
+
+if(!deleting){
+
+typing.textContent =
+current.substring(0,charIndex++);
+
+if(charIndex > current.length){
+
+deleting = true;
+
+setTimeout(typeEffect,1500);
+return;
+
+}
+
+}else{
+
+typing.textContent =
+current.substring(0,charIndex--);
+
+if(charIndex === 0){
+
+deleting = false;
+
+roleIndex =
+(roleIndex + 1) % roles.length;
+
+}
+
+}
+
+setTimeout(
+typeEffect,
+deleting ? 50 : 100
+);
+
+}
+
+typeEffect();
+
+/* Dark Mode */
+
+const darkBtn =
+document.getElementById("darkBtn");
+
+if(darkBtn){
+
+darkBtn.onclick = () => {
+
+document.body.classList.toggle("dark");
+
+localStorage.setItem(
+"theme",
+document.body.classList.contains("dark")
+);
+
+};
+
+}
+
+if(localStorage.getItem("theme") === "true"){
+
+document.body.classList.add("dark");
+
+}
+
+/* Admin Login */
+
+function openLogin(){
+
+document.getElementById(
+"loginModal"
+).style.display = "flex";
+
+}
+
+function login(){
+
+let user =
+document.getElementById(
+"username"
+).value;
+
+let pass =
+document.getElementById(
+"password"
+).value;
+
+if(
+user === "harish" &&
+pass === "harish007"
+){
+
+document.getElementById(
+"dashboard"
+).style.display = "block";
+
+document.getElementById(
+"loginModal"
+).style.display = "none";
+
+alert("Login Successful");
+
+}else{
+
+alert("Wrong Credentials");
+
+}
+
+}
+
+/* Add Project */
+
+function addProject(){
+
+let title =
+document.getElementById(
+"projectTitle"
+).value;
+
+let desc =
+document.getElementById(
+"projectDesc"
+).value;
+
+if(title === "" || desc === ""){
+alert("Fill all fields");
+return;
+}
+
+let card =
+document.createElement("div");
+
+card.className = "card";
+
+card.innerHTML = `
+<h3>${title}</h3>
+<p>${desc}</p>
+`;
+
+document.getElementById(
+"projectContainer"
+).appendChild(card);
+
+localStorage.setItem(
+"projects",
+document.getElementById(
+"projectContainer"
+).innerHTML
+);
+
+}
+
+/* Add Skill */
+
+function addSkill(){
+
+let skill =
+document.getElementById(
+"skillName"
+).value;
+
+if(skill === ""){
+alert("Enter Skill");
+return;
+}
+
+let card =
+document.createElement("div");
+
+card.className = "card";
+card.innerHTML = skill;
+
+document.getElementById(
+"skillsContainer"
+).appendChild(card);
+
+localStorage.setItem(
+"skills",
+document.getElementById(
+"skillsContainer"
+).innerHTML
+);
+
+}
+
+/* Add Certificate */
+
+function addCertificate(){
+
+let name =
+document.getElementById(
+"certificateName"
+).value;
+
+let provider =
+document.getElementById(
+"certificateProvider"
+).value;
+
+if(name === "" || provider === ""){
+alert("Fill all fields");
+return;
+}
+
+let card =
+document.createElement("div");
+
+card.className = "card";
+
+card.innerHTML = `
+<h3>${name}</h3>
+<p>${provider}</p>
+`;
+
+document.getElementById(
+"certificateContainer"
+).appendChild(card);
+
+localStorage.setItem(
+"certificates",
+document.getElementById(
+"certificateContainer"
+).innerHTML
+);
+
+}
+
+/* Load Saved Data */
+
+window.onload = () => {
+
+let projects =
+localStorage.getItem(
+"projects"
+);
+
+if(projects){
+
+document.getElementById(
+"projectContainer"
+).innerHTML = projects;
+
+}
+
+let skills =
+localStorage.getItem(
+"skills"
+);
+
+if(skills){
+
+document.getElementById(
+"skillsContainer"
+).innerHTML = skills;
+
+}
+
+let certificates =
+localStorage.getItem(
+"certificates"
+);
+
+if(certificates){
+
+document.getElementById(
+"certificateContainer"
+).innerHTML = certificates;
+
+}
+
+};
 
 </script>
+
+
+
+
 
 </body>
 </html>
