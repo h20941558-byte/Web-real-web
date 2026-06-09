@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Harish Kumar | Web Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* CSS PART 2 WILL GO HERE */
+
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+<div class="logo">
+Harish Kumar
+</div>
+
+<nav class="navbar">
+
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#education">Education</a>
+<a href="#skills">Skills</a>
+<a href="#certificates">Certificates</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+
+<button id="darkBtn">
+🌙
+</button>
+
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section id="home" class="hero">
+
+<h1>Harish Kumar</h1>
+
+<h2 id="typing"></h2>
+
+<p>
+Frontend Developer focused on creating responsive,
+modern and user-friendly websites.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#projects" class="btn">
+View Projects
+</a>
+  <a href="resume.pdf" download class="btn">
+Download Resume
+  </a>
+
+<button class="btn"
+onclick="openLogin()">
+Admin Dashboard
+</button>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="section-title">
+About Me
+</h2>
+
+<div class="card">
+
+<p>
+I am an aspiring Frontend Web Developer passionate
+about building responsive, interactive and modern
+web applications using HTML, CSS and JavaScript.
+
+I enjoy creating clean user interfaces and delivering
+excellent user experiences.
+</p>
+
+</div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+<h2 class="section-title">
+Education
+</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Bachelor of Computer Science </h3>
+
+<p>
+2024 - 2027
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Higher Secondary Education</h3>
+
+<p>
+Computer Science
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<h2 class="section-title">
+Skills
+</h2>
+
+<div class="grid" id="skillsContainer">
+
+<div class="card">HTML5</div>
+<div class="card">CSS3</div>
+<div class="card">JavaScript</div>
+<div class="card">Responsive Design</div>
+<div class="card">Bootstrap</div>
+<div class="card">Git & GitHub</div>
+<div class="card">UI Design</div>
+<div class="card">Web Development</div>
+
+</div>
+
+</section>
+
+<!-- CERTIFICATES -->
+
+<section id="certificates">
+
+<h2 class="section-title">
+Certificates
+</h2>
+
+<div class="grid" id="certificateContainer">
+
+<div class="card">
+
+<h3>Naan Mudhalvan</h3>
+
+<p>
+Front End Development
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>IBM</h3>
+
+<p>
+Front End Development
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<h2 class="section-title">
+Projects
+</h2>
+
+<div class="grid" id="projectContainer">
+
+<div class="card">
+
+<h3>
+Personal Portfolio With Admin Dashboard
+</h3>
+
+<p>
+A responsive portfolio website with an admin dashboard
+to manage projects, skills and certificates dynamically
+using JavaScript and Local Storage.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<h2 class="section-title">
+Contact Me
+</h2>
+
+<form class="contact-form">
+
+<input
+type="text"
+placeholder="Your Name"
+required>
+
+<input
+type="email"
+placeholder="Your Email"
+required>
+
+<textarea
+rows="5"
+placeholder="Your Message"
+required></textarea>
+
+<button class="btn">
+Send Message
+</button>
+
+</form>
+
+</section>
+
+<!-- ADMIN LOGIN -->
+
+<div class="modal"
+id="loginModal">
+
+<div class="modal-content">
+
+<h2>
+Admin Login
+</h2>
+
+<input
+type="text"
+id="username"
+placeholder="Username">
+
+<input
+type="password"
+id="password"
+placeholder="Password">
+
+<button
+class="btn"
+onclick="login()">
+Login
+</button>
+
+</div>
+
+</div>
+
+<!-- ADMIN DASHBOARD -->
+
+<section id="dashboard">
+
+<h2 class="section-title">
+Admin Dashboard
+</h2>
+
+<div class="dashboard-grid">
+
+<div class="dashboard-card">
+
+<h3>Add Project</h3>
+
+<input
+type="text"
+id="projectTitle"
+placeholder="Project Title">
+
+<textarea
+id="projectDesc"
+placeholder="Project Description"></textarea>
+
+<button
+class="btn"
+onclick="addProject()">
+Add Project
+</button>
+
+</div>
+
+<div class="dashboard-card">
+
+<h3>Add Skill</h3>
+
+<input
+type="text"
+id="skillName"
+placeholder="Skill Name">
+
+<button
+class="btn"
+onclick="addSkill()">
+Add Skill
+</button>
+
+</div>
+
+<div class="dashboard-card">
+
+<h3>Add Certificate</h3>
+
+<input
+type="text"
+id="certificateName"
+placeholder="Certificate Name">
+
+<input
+type="text"
+id="certificateProvider"
+placeholder="Provider">
+
+<button
+class="btn"
+onclick="addCertificate()">
+Add Certificate
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 Harish Kumar | Frontend Developer
+</p>
+
+</footer>
+
+<script>
+
+/* JAVASCRIPT PART 3 WILL GO HERE */
+
+</script>
+
+</body>
+</html>
